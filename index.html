@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARA 3173 · Travel Diary with Daily Expenses</title>
+<meta name="description" content="Log each day&#x27;s notes and expenses; see totals by category.">
+<style>:root{--bg:#0c1f2e;--a1:#38bdf8;--a2:#fb923c;--ink:#f0f9ff;--paper:#14344a}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:var(--a2)}header{padding:2rem 1rem 1rem;text-align:center;background:radial-gradient(60rem 20rem at 50% -5rem,var(--paper),transparent)}
+.icon{font-size:3rem}.kicker{letter-spacing:.18em;text-transform:uppercase;color:var(--a1);font-weight:700;font-size:.8rem}
+h1{margin:.2rem 0;font-size:clamp(1.6rem,5vw,2.6rem);overflow-wrap:break-word}.tag{color:var(--a1);font-weight:600}
+main{max-width:62rem;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+section{background:var(--paper);border:1px solid color-mix(in srgb,var(--a1) 35%,transparent);border-radius:1rem;padding:1rem 1.2rem;min-width:0}
+button{background:var(--a1);color:#111;border:0;border-radius:.6rem;padding:.5rem .9rem;font-weight:700;cursor:pointer;margin:.2rem}
+button:hover{filter:brightness(1.1)}button.ghost{background:transparent;color:var(--a1);border:1px solid var(--a1)}
+input,textarea,select{width:100%;padding:.55rem;border-radius:.5rem;border:1px solid var(--a2);background:var(--bg);color:var(--ink);margin:.3rem 0}
+label{display:block;margin:.4rem 0}input[type=range],input[type=number],input[type=checkbox],input[type=radio],input[type=color]{width:auto}
+.langbar{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap}.langbar button[aria-pressed=true]{outline:3px solid var(--a2)}
+.big{font-size:1.35rem;font-weight:700}.mono{font-family:ui-monospace,monospace;overflow-wrap:anywhere;white-space:pre-wrap}
+.bar{display:block;height:1rem;background:var(--bg);border-radius:1rem;overflow:hidden;flex:1}.bar>span{display:block;height:100%;background:var(--a1)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}.row>*{min-width:0}
+.grid2{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
+.card{border:1px solid color-mix(in srgb,var(--a2) 45%,transparent);border-radius:.8rem;padding:.7rem .9rem;margin:.5rem 0}
+.chip{display:inline-block;border:1px solid var(--a1);color:var(--a1);border-radius:2rem;padding:.05rem .6rem;margin:.15rem;font-size:.85rem}
+.ok{color:#4ade80}.warn{color:#fbbf24}.err{color:#f87171}
+ul.clean{list-style:none;padding:0}ul.clean li{padding:.35rem 0;border-top:1px dashed color-mix(in srgb,var(--a1) 40%,transparent)}
+table{border-collapse:collapse;max-width:100%}td,th{padding:.3rem .6rem;border:1px solid var(--a2);overflow-wrap:anywhere}
+.diff-add{background:rgba(74,222,128,.18)}.diff-del{background:rgba(248,113,113,.18)}
+footer{text-align:center;padding:1.5rem 1rem;opacity:.9}
+body[data-layout=scroll] main{max-width:44rem}body[data-layout=dashboard] main{grid-template-columns:repeat(auto-fit,minmax(min(20rem,100%),1fr))}
+body[data-layout=casefile] section{border-left:.5rem solid var(--a1);border-radius:.3rem}
+body[data-layout=timeline] section{border-radius:0 1.5rem 0 1.5rem}
+body[data-layout=steps] section{border-top:.5rem solid var(--a2)}
+</style>
+</head>
+<body data-layout="steps">
+<header>
+<div class="icon" aria-hidden="true">🧾 🧳</div>
+<p class="kicker">ARA 3173 · 31xx · <span id="groupName"></span></p>
+<h1 id="agentName"></h1>
+<p class="tag" id="tagline"></p>
+<nav class="langbar" aria-label="Language">
+<button data-lang="en">English</button><button data-lang="pt">Português</button><button data-lang="es">Español</button>
+</nav>
+</header>
+<main>
+<section aria-labelledby="toolTitle"><h2 id="toolTitle"></h2><p id="toolDesc"></p><div id="tool" data-tool="ara3173"></div></section>
+<section aria-labelledby="tipsTitle"><h2 id="tipsTitle"></h2><ul class="clean" id="tips"></ul></section>
+<section aria-labelledby="notesTitle"><h2 id="notesTitle"></h2><textarea id="notes" rows="4"></textarea><p id="saved" aria-live="polite"></p></section>
+</main>
+<footer><p id="privacy"></p><p><a id="hubLink" href="https://github.com/allyxzs/ara3199"></a></p></footer>
+<script id="agent-data" type="application/json">{"repo": "ara3173", "num": 3173, "ui": {"en": {"tool": "Tool", "tips": "Field tips", "notes": "My notes", "notesPh": "Write notes — saved only in this browser…", "saved": "Saved locally", "language": "Language", "privacy": "Local-first: your data, notes and language preference live only in this browser (localStorage). No account, no tracking, nothing is sent anywhere.", "hub": "Family hub"}, "pt": {"tool": "Ferramenta", "tips": "Dicas de campo", "notes": "Minhas notas", "notesPh": "Escreva notas — salvas só neste navegador…", "saved": "Salvo localmente", "language": "Idioma", "privacy": "Local-first: seus dados, notas e preferência de idioma vivem só neste navegador (localStorage). Sem conta, sem rastreamento, nada é enviado a lugar algum.", "hub": "Hub da família"}, "es": {"tool": "Herramienta", "tips": "Consejos de campo", "notes": "Mis notas", "notesPh": "Escribe notas — guardadas solo en este navegador…", "saved": "Guardado localmente", "language": "Idioma", "privacy": "Local-first: tus datos, notas y preferencia de idioma viven solo en este navegador (localStorage). Sin cuenta, sin rastreo, nada se envía a ningún sitio.", "hub": "Centro de la familia"}}, "name": {"en": "Travel Diary with Daily Expenses", "pt": "Diário de Viagem com Gastos por Dia", "es": "Diario de Viaje con Gastos por Día"}, "tagline": {"en": "Log each day's notes and expenses; see totals by category.", "pt": "Registre notas e gastos de cada dia; veja totais por categoria.", "es": "Registra notas y gastos de cada día; mira totales por categoría."}, "group": {"en": "Travel", "pt": "Viagens", "es": "Viajes"}, "tips": {"en": ["Group places by neighbourhood to save backtracking.", "Pack for the weather you will actually meet.", "Keep documents and expenses in one calm list."], "pt": ["Agrupe lugares por bairro para não andar em círculos.", "Faça a mala para o clima que você realmente vai encontrar.", "Mantenha documentos e gastos numa lista tranquila só."], "es": ["Agrupa lugares por barrio para no dar vueltas.", "Empaca para el clima que realmente encontrarás.", "Mantén documentos y gastos en una sola lista tranquila."]}, "toolTitle": {"en": "Travel diary & expenses", "pt": "Diário de viagem e gastos", "es": "Diario de viaje y gastos"}, "toolDesc": {"en": "Log each day with notes and expenses, with totals by day and category.", "pt": "Registra cada dia com nota e gastos, com totais por dia e categoria.", "es": "Registra cada día con notas y gastos, con totales por día y categoría."}, "toolJs": "\nconst STR={en:{currency:\"Currency label\",date:\"Date\",note:\"Day note\",addDay:\"Add day\",desc:\"Expense description\",cat:\"Category\",value:\"Value\",addExp:\"Add expense\",totalDay:\"Day total\",grand:\"Grand total\",byCat:\"By category\",del:\"Delete\",food:\"Food\",transport:\"Transport\",lodging:\"Lodging\",fun:\"Activities\",other:\"Other\",empty:\"Add a day to start.\",clear:\"Clear all\"},pt:{currency:\"Moeda (texto)\",date:\"Data\",note:\"Nota do dia\",addDay:\"Adicionar dia\",desc:\"Descrição do gasto\",cat:\"Categoria\",value:\"Valor\",addExp:\"Adicionar gasto\",totalDay:\"Total do dia\",grand:\"Total geral\",byCat:\"Por categoria\",del:\"Excluir\",food:\"Comida\",transport:\"Transporte\",lodging:\"Hospedagem\",fun:\"Passeios\",other:\"Outro\",empty:\"Adicione um dia para começar.\",clear:\"Limpar tudo\"},es:{currency:\"Moneda (texto)\",date:\"Fecha\",note:\"Nota del día\",addDay:\"Añadir día\",desc:\"Descripción del gasto\",cat:\"Categoría\",value:\"Valor\",addExp:\"Añadir gasto\",totalDay:\"Total del día\",grand:\"Total general\",byCat:\"Por categoría\",del:\"Eliminar\",food:\"Comida\",transport:\"Transporte\",lodging:\"Alojamiento\",fun:\"Actividades\",other:\"Otro\",empty:\"Añade un día para empezar.\",clear:\"Borrar todo\"}};\nconst s=STR[lang]||STR.en;\nconst esc=x=>String(x).replace(/[&<>\"']/g,c=>({\"&\":\"&amp;\",\"<\":\"&lt;\",\">\":\"&gt;\",'\"':\"&quot;\",\"'\":\"&#39;\"}[c]));\nconst CATS=[\"food\",\"transport\",\"lodging\",\"fun\",\"other\"];\nlet st;try{st=JSON.parse(localStorage.getItem(NS+\"data\")||\"null\")}catch(e){st=null}\nif(!st||!Array.isArray(st.days))st={currency:\"R$\",days:[]};\nfunction save(){try{localStorage.setItem(NS+\"data\",JSON.stringify(st))}catch(e){}}\nconst fmt=n=>esc(st.currency)+\" \"+Number(n).toFixed(2);\nfunction render(){let grand=0;const byCat={};CATS.forEach(c=>byCat[c]=0);\n st.days.forEach(d=>d.expenses.forEach(x=>{grand+=Number(x.value);byCat[x.cat]=(byCat[x.cat]||0)+Number(x.value)}));\n let h='<div class=\"row\"><label>'+esc(s.currency)+'<input id=\"cur\" type=\"text\" value=\"'+esc(st.currency)+'\"><\/label><button type=\"button\" class=\"ghost\" id=\"clr\">'+esc(s.clear)+'<\/button><\/div>';\n h+='<div class=\"grid2\"><label>'+esc(s.date)+'<input id=\"date\" type=\"date\"><\/label><label>'+esc(s.note)+'<input id=\"note\" type=\"text\"><\/label><\/div><button type=\"button\" id=\"addDay\">'+esc(s.addDay)+'<\/button>';\n if(!st.days.length)h+='<p>'+esc(s.empty)+'<\/p>';\n st.days.forEach((d,di)=>{const tot=d.expenses.reduce((a,x)=>a+Number(x.value),0);\n  h+='<div class=\"card\"><strong>'+esc(d.date)+'<\/strong> '+esc(d.note)+' <span class=\"chip\">'+esc(s.totalDay)+': '+fmt(tot)+'<\/span> <button type=\"button\" class=\"ghost\" data-delday=\"'+di+'\">'+esc(s.del)+'<\/button><ul class=\"clean\">';\n  d.expenses.forEach((x,xi)=>{h+='<li>'+esc(x.desc)+' <span class=\"chip\">'+esc(s[x.cat]||x.cat)+'<\/span> '+fmt(x.value)+' <button type=\"button\" class=\"ghost\" data-delexp=\"'+di+\":\"+xi+'\">'+esc(s.del)+'<\/button><\/li>'});\n  h+='<\/ul><div class=\"row\"><label>'+esc(s.desc)+'<input type=\"text\" id=\"ed'+di+'\"><\/label><label>'+esc(s.cat)+'<select id=\"ec'+di+'\">'+CATS.map(c=>'<option value=\"'+c+'\">'+esc(s[c])+'<\/option>').join(\"\")+'<\/select><\/label><label>'+esc(s.value)+'<input type=\"number\" step=\"0.01\" min=\"0\" id=\"ev'+di+'\"><\/label><button type=\"button\" data-add=\"'+di+'\">'+esc(s.addExp)+'<\/button><\/div><\/div>'});\n h+='<p class=\"big\">'+esc(s.grand)+': '+fmt(grand)+'<\/p><h3>'+esc(s.byCat)+'<\/h3>';\n CATS.forEach(c=>{const pct=grand?byCat[c]/grand*100:0;h+='<p>'+esc(s[c])+': '+fmt(byCat[c])+'<\/p><div class=\"bar\"><span style=\"width:'+pct+'%\"><\/span><\/div>'});\n el.innerHTML=h;\n el.querySelector(\"#cur\").onchange=e=>{st.currency=e.target.value.trim()||\"$\";save();render()};\n el.querySelector(\"#clr\").onclick=()=>{st={currency:st.currency,days:[]};save();render()};\n el.querySelector(\"#addDay\").onclick=()=>{const date=el.querySelector(\"#date\").value;if(!date)return;st.days.push({date:date,note:el.querySelector(\"#note\").value.trim(),expenses:[]});st.days.sort((a,b)=>a.date.localeCompare(b.date));save();render()};\n el.querySelectorAll(\"[data-add]\").forEach(b=>b.onclick=()=>{const di=Number(b.dataset.add);const desc=el.querySelector(\"#ed\"+di).value.trim();const v=Number(el.querySelector(\"#ev\"+di).value);if(desc&&v>=0){st.days[di].expenses.push({desc:desc,cat:el.querySelector(\"#ec\"+di).value,value:v});save();render()}});\n el.querySelectorAll(\"[data-delday]\").forEach(b=>b.onclick=()=>{st.days.splice(Number(b.dataset.delday),1);save();render()});\n el.querySelectorAll(\"[data-delexp]\").forEach(b=>b.onclick=()=>{const p=b.dataset.delexp.split(\":\");st.days[Number(p[0])].expenses.splice(Number(p[1]),1);save();render()});\n}\nrender();\n"}</script>
+<script>
+const DATA=JSON.parse(document.getElementById("agent-data").textContent);
+const NS=DATA.repo+":";
+let lang=localStorage.getItem(NS+"lang")||"en"; if(!DATA.ui[lang])lang="en";
+const $=s=>document.querySelector(s);
+function render(){
+ const t=DATA.ui[lang];document.documentElement.lang={en:"en",pt:"pt-BR",es:"es"}[lang];
+ document.title=`ARA ${DATA.num} · ${DATA.name[lang]}`;
+ $("#agentName").textContent=DATA.name[lang];
+ $("#groupName").textContent=DATA.group[lang];
+ $("#tagline").textContent=DATA.tagline[lang];
+ document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang?"true":"false"));
+ $("#toolTitle").textContent=t.tool+" · "+DATA.toolTitle[lang];$("#toolDesc").textContent=DATA.toolDesc[lang];
+ $("#tipsTitle").textContent=t.tips;
+ $("#tips").innerHTML=DATA.tips[lang].map(x=>`<li>${x}</li>`).join("");
+ $("#notesTitle").textContent=t.notes;$("#notes").placeholder=t.notesPh;$("#privacy").textContent=t.privacy;
+ $("#hubLink").textContent=t.hub+" · ARA 3199";
+ const el=$("#tool");el.innerHTML="";(new Function("el","t","lang","NS",DATA.toolJs))(el,t,lang,NS);
+}
+document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{lang=b.dataset.lang;localStorage.setItem(NS+"lang",lang);render();});
+const notes=$("#notes");notes.value=localStorage.getItem(NS+"notes")||"";
+notes.addEventListener("input",()=>{localStorage.setItem(NS+"notes",notes.value);$("#saved").textContent=DATA.ui[lang].saved+" ✓";});
+render();
+</script>
+</body>
+</html>
